@@ -1,0 +1,15 @@
+.banner {
+    background: linear-gradient(90deg, #2b6cb0, #805ad5); 
+    padding: 20px; 
+    text-align: center;
+    border-radius: 8px; 
+    color: white; 
+    width: 900px;
+    margin-top: 20px;
+}
+
+.banner-text {
+    font-size: 24px; 
+    margin: 0; 
+    font-weight: bold;
+}
