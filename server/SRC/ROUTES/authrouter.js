@@ -91,11 +91,39 @@ router.delete("/reviews/:userId/:reviewId", async (req, res) => {
 
     await user.save();
 
-    res.status(200).json({ message: "Review deleted successfully", reviews: user.reviews });
+    res.status(200).json({ message: "Review deleted successfully", reviews: user.review });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Internal Server Error" });
   }
 });
+
+router.post("/auth/extend-active", (req, res) => {
+  const accessToken = req.cookies.accessToken;
+  const { seconds } = req.body;
+   console.log("Extend active called with seconds: came from backend", seconds);
+  if (!accessToken) return res.status(401).json({ message: "No token" });
+
+  try {
+    // Decode token ignoring expiration
+    const decoded = jwt.verify(accessToken, process.env.ACCESS_SECRET, { ignoreExpiration: true });
+
+    // Calculate new expiry: current expiry + active seconds
+    const currentExp = decoded.exp * 1000; // convert to ms
+    const newExp = currentExp + seconds * 1000;
+
+    // Create new token with updated expiry
+    const newToken = jwt.sign(
+      { id: decoded.id, exp: Math.floor(newExp / 1000) },
+      process.env.ACCESS_SECRET
+    );
+  console.log("New token generated with extended expiry");
+    res.cookie("accessToken", newToken, { httpOnly: true });
+    return res.json({ success: true, newExpiry: new Date(newExp) });
+  } catch (err) {
+    return res.status(401).json({ message: "Token expired or invalid" });
+  }
+});
+
 
 export default router;

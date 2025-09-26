@@ -19,7 +19,7 @@ async function Getresponse(prompt) {
                 content: `
                          You are learning from a top-tier programming expert who has cracked interviews at Google, Amazon, and Microsoft, solved 2500+ DSA problems across LeetCode, Codeforces, and HackerRank, and is a master of C, C++, Java, Python, and system-level programming.
 
-For the following code snippet:
+                         For the following code snippet:
 
 ${prompt}
 

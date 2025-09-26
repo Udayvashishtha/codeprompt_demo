@@ -7,15 +7,18 @@ import Login from "./pages/Login";
 import Codedisplay from "./pages/codedisplay";
 import Archive from "../src/pages/archive.jsx";  // ✅ Import Archive
 import ProtectedRoute from "./components/Protectedroute"; // exact same casing as the file
-
+import PreciseActiveTokenTracker from "./components/PreciseActiveTokenTracker.jsx";
 import Home from "./pages/home";
 function App() {
 
 
   return (
+    <>
+    <PreciseActiveTokenTracker />
     <Routes>
+           
       {/* Public routes */}
-      <Route path="" element={<Home />} />
+      <Route path="/" element={<Home />} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
        
@@ -37,6 +40,7 @@ function App() {
         }
       />
     </Routes>
+    </>
   );
 }
 
