@@ -7,11 +7,12 @@ const Home = () => {
 
   useEffect(() => {
     // Redirect to login page
-    navigate('/login');
-  }, [navigate]);
+     navigate('/login');
+  }, []);
 
   return (
     <div>
+      <p>hello world</p>
       <h2>Redirecting to Login...</h2>
     </div>
   );
